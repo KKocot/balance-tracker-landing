@@ -1,0 +1,175 @@
+---
+// Footer section — navigation links, ecosystem links, copyright
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border">
+  <div class="mx-auto max-w-7xl px-6 py-12">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div>
+        <p class="mb-3 font-semibold">Balance Tracker</p>
+        <p class="text-sm text-muted">
+          Open-source Hive blockchain balance indexing API
+        </p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <p
+          class="mb-4 text-sm font-semibold uppercase tracking-wider"
+        >
+          Product
+        </p>
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="#api"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              API Docs
+            </a>
+          </li>
+          <li>
+            <a
+              href="#api"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Endpoints
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://gitlab.syncad.com/hive/balance_tracker"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              GitLab
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Status
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <p
+          class="mb-4 text-sm font-semibold uppercase tracking-wider"
+        >
+          Resources
+        </p>
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="#architecture"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Architecture
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Documentation
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/CHANGELOG.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Changelog
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/CONTRIBUTING.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Contributing
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Ecosystem -->
+      <div>
+        <p
+          class="mb-4 text-sm font-semibold uppercase tracking-wider"
+        >
+          Ecosystem
+        </p>
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="https://hive.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Hive.io
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://gitlab.syncad.com/hive/hafbe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              HAFBE
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://gitlab.syncad.com/hive/haf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              HAF
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://developers.hive.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-muted transition-colors hover:text-accent"
+            >
+              Hive Developers
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div
+      class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row"
+    >
+      <p class="text-sm text-muted">
+        &copy; {currentYear} Balance Tracker. Part of the Hive ecosystem.
+      </p>
+      <p class="text-sm text-muted">
+        Built with PostgreSQL &amp; PostgREST
+      </p>
+    </div>
+  </div>
+</footer>

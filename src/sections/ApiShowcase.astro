@@ -1,0 +1,103 @@
+---
+// ApiShowcase section — interactive API endpoint example with code snippet,
+// request/response preview, PostgREST endpoint showcase
+---
+
+<section id="api" class="py-24 md:py-32 lg:py-40">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <!-- Left column — text -->
+      <div class="fade-in-up">
+        <span
+          class="mb-4 inline-block text-sm font-medium uppercase tracking-wider text-accent"
+        >
+          API
+        </span>
+        <h2 class="mb-4 text-3xl font-bold tracking-[--tracking-display]">
+          Developer-Friendly REST API
+        </h2>
+        <p class="mb-6 leading-relaxed text-muted">
+          Every endpoint returns well-structured JSON with NAI-formatted
+          amounts. Built on PostgREST — your SQL schema becomes your API
+          automatically.
+        </p>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 font-bold text-accent" aria-hidden="true">
+              &#10003;
+            </span>
+            <span>OpenAPI specification included</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 font-bold text-accent" aria-hidden="true">
+              &#10003;
+            </span>
+            <span>
+              Intelligent caching — immutable data cached for 1 year
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 font-bold text-accent" aria-hidden="true">
+              &#10003;
+            </span>
+            <span>Paginated responses with configurable limits</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right column — code block -->
+      <div class="fade-in-up relative">
+        <!-- Subtle glow behind code -->
+        <div
+          class="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-accent/5 blur-[48px]"
+          aria-hidden="true"
+        ></div>
+      <div
+        class="code-block overflow-hidden rounded-[--radius-card] border border-border bg-[#0d0d0d]"
+      >
+        <!-- Terminal header -->
+        <div
+          class="flex items-center gap-2 border-b border-border px-4 py-3"
+        >
+          <span
+            class="h-3 w-3 rounded-full bg-[#ff5f57]"
+            aria-hidden="true"></span>
+          <span
+            class="h-3 w-3 rounded-full bg-[#febc2e]"
+            aria-hidden="true"></span>
+          <span
+            class="h-3 w-3 rounded-full bg-[#28c840]"
+            aria-hidden="true"></span>
+          <span class="ml-2 text-xs text-muted">
+            GET /accounts/hiveio/balances
+          </span>
+        </div>
+
+        <!-- Code body -->
+        <pre
+          class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed md:p-6 md:text-sm"
+        ><code><span class="text-muted">&#123;</span>
+  <span class="text-accent">"hive"</span><span class="text-muted">:</span> <span class="text-muted">&#123;</span>
+    <span class="text-accent">"amount"</span><span class="text-muted">:</span> <span class="text-amber-400">"1234567"</span><span class="text-muted">,</span>
+    <span class="text-accent">"precision"</span><span class="text-muted">:</span> <span class="text-purple-400">3</span><span class="text-muted">,</span>
+    <span class="text-accent">"nai"</span><span class="text-muted">:</span> <span class="text-amber-400">"@@000000021"</span>
+  <span class="text-muted">&#125;,</span>
+  <span class="text-accent">"hbd"</span><span class="text-muted">:</span> <span class="text-muted">&#123;</span>
+    <span class="text-accent">"amount"</span><span class="text-muted">:</span> <span class="text-amber-400">"89012"</span><span class="text-muted">,</span>
+    <span class="text-accent">"precision"</span><span class="text-muted">:</span> <span class="text-purple-400">3</span><span class="text-muted">,</span>
+    <span class="text-accent">"nai"</span><span class="text-muted">:</span> <span class="text-amber-400">"@@000000013"</span>
+  <span class="text-muted">&#125;,</span>
+  <span class="text-accent">"vests"</span><span class="text-muted">:</span> <span class="text-muted">&#123;</span>
+    <span class="text-accent">"amount"</span><span class="text-muted">:</span> <span class="text-amber-400">"567890123456"</span><span class="text-muted">,</span>
+    <span class="text-accent">"precision"</span><span class="text-muted">:</span> <span class="text-purple-400">6</span><span class="text-muted">,</span>
+    <span class="text-accent">"nai"</span><span class="text-muted">:</span> <span class="text-amber-400">"@@000000037"</span>
+  <span class="text-muted">&#125;,</span>
+  <span class="text-accent">"savings_hive"</span><span class="text-muted">:</span> <span class="text-amber-400">"1000.000 HIVE"</span><span class="text-muted">,</span>
+  <span class="text-accent">"savings_hbd"</span><span class="text-muted">:</span> <span class="text-amber-400">"500.000 HBD"</span><span class="text-muted">,</span>
+  <span class="text-accent">"total_delegated_vests"</span><span class="text-muted">:</span> <span class="text-amber-400">"100000.000000 VESTS"</span>
+<span class="text-muted">&#125;</span></code></pre>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
