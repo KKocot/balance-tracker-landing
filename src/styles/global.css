@@ -7,13 +7,31 @@
   --color-panel: #161616;
   --color-text: #f2f2f2;
   --color-muted: #888888;
-  --color-accent: #10b981; /* emerald-500 */
-  --color-accent-dark: #059669; /* emerald-600 */
+  --color-accent: #10b981;
+  --color-accent-dark: #059669;
+  --color-accent-bright: #34d399;
+  --color-accent-success: #22c55e;
   --color-border: #222222;
+  --color-bg-surface: #0e0e0e;
+  --color-text-subtle: #555555;
 
   --radius-card: 12px;
+  --radius-xs: 2px;
   --tracking-display: -0.02em;
   --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+
+  --duration-fast: 150ms;
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --text-xs: 0.75rem;
+
+  --glow-color: rgba(16, 185, 129, 0.45);
+  --glow-intensity: 0 0 8px;
 }
 
 @layer base {
@@ -113,12 +131,16 @@ body {
 
 /* ─── Subtle glow pulse on hero ─── */
 @keyframes glow-pulse {
-  0%, 100% { opacity: 0.10; }
-  50% { opacity: 0.18; }
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.28; }
 }
 
 .glow-pulse {
   animation: glow-pulse 6s ease-in-out infinite;
+}
+
+.glow-pulse-delayed {
+  animation: glow-pulse 8s ease-in-out 3s infinite;
 }
 
 /* ─── CTA button hover lift ─── */
@@ -170,7 +192,6 @@ body {
   );
   opacity: 0.4;
 }
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

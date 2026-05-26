@@ -1,51 +1,50 @@
 ---
-// Cta section — call to action with emerald glow accent
 ---
 
 <section class="py-24 md:py-32 lg:py-40">
-  <div class="mx-auto max-w-7xl px-6">
-    <div class="fade-in-up relative mx-auto max-w-4xl">
-      <!-- Emerald glow behind card -->
-      <div
-        class="glow-pulse pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"
-        aria-hidden="true"
-      >
-        <div class="h-72 w-[28rem] rounded-full bg-accent/12 blur-[96px]">
-        </div>
-      </div>
+  <div class="mx-auto max-w-4xl px-6">
 
-      <!-- Card -->
+    <!-- Gradient divider -->
+    <div class="section-divider mb-20"></div>
+
+    <!-- Centered text — no card, no border, no bg-panel -->
+    <div class="fade-in-up relative text-center">
+
+      <!-- Glow behind text -->
       <div
-        class="rounded-[24px] border border-border bg-panel p-12 text-center md:p-16"
-      >
-        <h2
-          class="mb-4 text-3xl font-bold tracking-[--tracking-display] md:text-4xl"
+        class="glow-pulse pointer-events-none absolute top-1/2 left-1/2 -z-10 h-48 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/8 blur-[100px]"
+        aria-hidden="true"
+      ></div>
+
+      <h2 class="text-3xl font-bold tracking-[--tracking-display] md:text-4xl">
+        Start Tracking Balances Today
+      </h2>
+
+      <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        Open source · Self-hosted · Zero cost.
+        Deploy Balance Tracker and get instant access to every financial
+        data point on Hive.
+      </p>
+
+      <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <a
+          href="https://gitlab.syncad.com/hive/balance_tracker"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary inline-flex items-center justify-center rounded-xl bg-accent px-8 py-3.5 font-medium text-white hover:bg-accent-dark"
         >
-          Start Tracking Balances Today
-        </h2>
-        <p class="mx-auto mb-8 max-w-xl text-lg text-muted">
-          Open source. Self-hosted. Zero cost. Deploy Balance Tracker and
-          get instant access to every financial data point on Hive.
-        </p>
-        <div class="flex flex-col justify-center gap-4 sm:flex-row">
-          <a
-            href="https://gitlab.syncad.com/hive/balance_tracker"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary inline-flex items-center justify-center rounded-xl bg-accent px-8 py-3.5 font-medium text-white hover:bg-accent-dark"
-          >
-            Deploy Now
-          </a>
-          <a
-            href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/README.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary inline-flex items-center justify-center rounded-xl border border-border px-8 py-3.5 font-medium text-text hover:border-accent/50"
-          >
-            Read the Docs
-          </a>
-        </div>
+          Deploy Now
+        </a>
+        <a
+          href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary inline-flex items-center justify-center rounded-xl border border-border px-8 py-3.5 font-medium text-text hover:border-accent/50"
+        >
+          Read the Docs
+        </a>
       </div>
     </div>
+
   </div>
 </section>

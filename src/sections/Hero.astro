@@ -2,34 +2,33 @@
 // Hero section — headline, subheadline, CTA buttons, emerald glow
 ---
 
-<section class="relative flex min-h-[80vh] items-center overflow-hidden">
-  <!-- Emerald glow background -->
+<section id="hero" class="relative flex min-h-[80vh] items-center overflow-hidden">
+  <!-- Primary emerald glow — centered -->
   <div
-    class="glow-pulse pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[128px]"
+    class="glow-pulse pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[700px] w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[100px]"
+    aria-hidden="true"
+  >
+  </div>
+  <!-- Secondary glow — offset top-right, smaller, staggered animation -->
+  <div
+    class="glow-pulse-delayed pointer-events-none absolute top-[15%] right-[10%] -z-10 h-[400px] w-[500px] rounded-full bg-accent/10 blur-[120px]"
     aria-hidden="true"
   >
   </div>
 
   <div class="mx-auto max-w-7xl px-6 py-24 md:py-32 lg:py-40">
     <div class="flex flex-col items-center text-center">
-      <!-- Badge -->
-      <span
-        class="fade-in-up mb-8 inline-flex rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-sm text-accent"
-      >
-        Hive Blockchain Infrastructure
-      </span>
-
       <!-- Headline -->
       <h1
         class="fade-in-up max-w-4xl text-4xl font-bold tracking-[--tracking-display] md:text-5xl lg:text-7xl"
       >
-        Complete Financial Visibility for Hive Blockchain
+        <span class="text-accent">Balance</span> Tracker
       </h1>
 
       <!-- Subheadline -->
       <p class="fade-in-up mt-6 max-w-2xl text-lg text-muted md:text-xl">
-        Track every balance change, delegation, transfer, and reward across the
-        entire Hive network. Real-time indexing with a blazing-fast REST API.
+        Complete financial visibility for Hive blockchain. Track every balance
+        change, delegation, transfer, and reward with a blazing-fast REST API.
       </p>
 
       <!-- CTA buttons -->

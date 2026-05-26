@@ -1,90 +1,70 @@
 ---
-// Features section — grid of 6 Balance Tracker capabilities
-
-const iconPaths: Record<string, string> = {
-  balance:
-    '<circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2"/><path d="M20 12v16M16 16h6a3 3 0 010 6h-6m0 0h7a3 3 0 010 6h-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  transfer:
-    '<path d="M10 16h20m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 24H10m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  delegation:
-    '<circle cx="12" cy="20" r="5" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="28" r="4" stroke="currentColor" stroke-width="2"/><path d="M17 18l7-4M17 22l7 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-  vesting:
-    '<rect x="8" y="8" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M14 26l4-8 4 5 4-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  holders:
-    '<path d="M10 30V22M17 30V16M24 30V20M31 30V10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
-  network:
-    '<circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="20" rx="7" ry="14" stroke="currentColor" stroke-width="2"/><path d="M6 20h28M8 13h24M8 27h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-};
-
-const features = [
-  {
-    title: "Real-time Balances",
-    description:
-      "Query HIVE, HBD, and VESTS balances for any account with full precision. Includes savings, rewards, and pending operations.",
-    icon: "balance",
-  },
-  {
-    title: "Transfer Statistics",
-    description:
-      "Aggregate transfer volumes by hour, day, or month. Track network-wide fund flows and individual account activity.",
-    icon: "transfer",
-  },
-  {
-    title: "Delegation Tracking",
-    description:
-      "Monitor incoming and outgoing VESTS delegations with full pair resolution. Supports HF23+ delegation mechanics.",
-    icon: "delegation",
-  },
-  {
-    title: "Vesting History",
-    description:
-      "Complete power-up and power-down history per account with sequential numbering. Audit every vesting change.",
-    icon: "vesting",
-  },
-  {
-    title: "Top Holders",
-    description:
-      "Leaderboard of largest HIVE, HBD, and VESTS holders. Sortable by any asset with pagination support.",
-    icon: "holders",
-  },
-  {
-    title: "TVL & Network Stats",
-    description:
-      "Total Value Locked metrics, global vesting statistics, and network-wide financial health indicators.",
-    icon: "network",
-  },
-];
 ---
 
 <section id="features" class="py-24 md:py-32 lg:py-40">
-  <div class="mx-auto max-w-7xl px-6">
-    <!-- Section header -->
-    <div class="fade-in-up mb-16 text-center">
-      <h2 class="text-3xl font-bold tracking-[--tracking-display]">Everything You Need to Track</h2>
-      <p class="mt-4 text-lg text-muted">
-        From simple balance queries to complex delegation graphs — one API
-        covers it all.
-      </p>
-    </div>
+  <div class="mx-auto max-w-4xl px-6">
 
-    <!-- Feature cards grid -->
-    <div class="stagger-children grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {
-        features.map(({ title, description, icon }) => (
-          <div class="card-hover fade-in-up rounded-[--radius-card] border border-border bg-panel p-8 hover:border-accent/30">
-            <svg
-              viewBox="0 0 40 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="mb-4 h-10 w-10 text-accent"
-              aria-hidden="true"
-              set:html={iconPaths[icon]}
-            />
-            <h3 class="mb-3 text-lg font-semibold">{title}</h3>
-            <p class="text-sm leading-relaxed text-muted">{description}</p>
-          </div>
-        ))
-      }
+    <!-- Header z inline stats -->
+    <h2 class="fade-in-up text-3xl font-bold tracking-[--tracking-display]">One API for Hive Financial Data</h2>
+    <p class="fade-in-up mt-3 text-muted">
+      <span class="font-mono text-accent">12+</span> REST endpoints ·
+      <span class="font-mono text-accent">25+</span> operation types
+    </p>
+
+    <!-- Solid separator -->
+    <div class="mt-10 border-t border-border"></div>
+
+    <!-- Rows container with stagger -->
+    <div class="stagger-children">
+
+      <!-- Row 1: Core Balance Data -->
+      <div class="fade-in-up py-8 flex justify-between items-baseline flex-wrap gap-x-8 gap-y-2">
+        <div class="max-w-xl">
+          <h3 class="text-xl font-semibold">Core Balance Data</h3>
+          <p class="mt-2 text-muted leading-relaxed">
+            Full-precision <span class="font-mono text-text">HIVE</span>,
+            <span class="font-mono text-text">HBD</span>, and
+            <span class="font-mono text-text">VESTS</span> balances for any account.
+            Savings, rewards, pending operations, delegation tracking
+            <span class="text-accent">(HF23+)</span>, vesting history.
+          </p>
+        </div>
+        <span class="font-mono text-sm text-muted shrink-0">HIVE · HBD · VESTS</span>
+      </div>
+
+      <!-- Dashed separator -->
+      <div class="border-t border-dashed border-border/60"></div>
+
+      <!-- Row 2: Transfer Statistics -->
+      <div class="fade-in-up py-8 flex justify-between items-baseline flex-wrap gap-x-8 gap-y-2">
+        <div class="max-w-xl">
+          <h3 class="text-xl font-semibold">Transfer Statistics</h3>
+          <p class="mt-2 text-muted leading-relaxed">
+            Aggregate transfer volumes by
+            <span class="font-mono text-text">hour</span>,
+            <span class="font-mono text-text">day</span>, or
+            <span class="font-mono text-text">month</span>.
+            Track network-wide fund flows and individual account activity.
+          </p>
+        </div>
+        <span class="font-mono text-sm text-muted shrink-0">hour · day · month</span>
+      </div>
+
+      <!-- Dashed separator -->
+      <div class="border-t border-dashed border-border/60"></div>
+
+      <!-- Row 3: Holdings & Network -->
+      <div class="fade-in-up py-8 flex justify-between items-baseline flex-wrap gap-x-8 gap-y-2">
+        <div class="max-w-xl">
+          <h3 class="text-xl font-semibold">Holdings & Network</h3>
+          <p class="mt-2 text-muted leading-relaxed">
+            Top holder leaderboards with sorting and pagination.
+            TVL metrics, global vesting stats, and network financial health indicators.
+          </p>
+        </div>
+        <span class="font-mono text-sm text-muted shrink-0">TVL · leaderboards</span>
+      </div>
+
     </div>
   </div>
 </section>

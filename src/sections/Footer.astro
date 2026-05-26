@@ -1,175 +1,103 @@
 ---
-// Footer section — navigation links, ecosystem links, copyright
-const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-border">
-  <div class="mx-auto max-w-7xl px-6 py-12">
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Brand -->
-      <div>
-        <p class="mb-3 font-semibold">Balance Tracker</p>
-        <p class="text-sm text-muted">
-          Open-source Hive blockchain balance indexing API
-        </p>
-      </div>
-
-      <!-- Product -->
-      <div>
-        <p
-          class="mb-4 text-sm font-semibold uppercase tracking-wider"
-        >
-          Product
-        </p>
-        <ul class="space-y-2">
-          <li>
-            <a
-              href="#api"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              API Docs
-            </a>
-          </li>
-          <li>
-            <a
-              href="#api"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Endpoints
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://gitlab.syncad.com/hive/balance_tracker"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              GitLab
-            </a>
-          </li>
-          <li>
-            <a
-              href="#"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Status
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Resources -->
-      <div>
-        <p
-          class="mb-4 text-sm font-semibold uppercase tracking-wider"
-        >
-          Resources
-        </p>
-        <ul class="space-y-2">
-          <li>
-            <a
-              href="#architecture"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Architecture
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/README.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Documentation
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/CHANGELOG.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Changelog
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/CONTRIBUTING.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Contributing
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Ecosystem -->
-      <div>
-        <p
-          class="mb-4 text-sm font-semibold uppercase tracking-wider"
-        >
-          Ecosystem
-        </p>
-        <ul class="space-y-2">
-          <li>
-            <a
-              href="https://hive.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Hive.io
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://gitlab.syncad.com/hive/hafbe"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              HAFBE
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://gitlab.syncad.com/hive/haf"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              HAF
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://developers.hive.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-muted transition-colors hover:text-accent"
-            >
-              Hive Developers
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Bottom bar -->
-    <div
-      class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row"
+<footer class="tmux-status" role="contentinfo">
+  <div class="tmux-status__bar">
+    <span class="tmux-status__segment"
+      ><a
+        href="https://gitlab.syncad.com/hive/balance_tracker"
+        class="tmux-status__link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Balance Tracker — source on GitLab"
+        >[balance-tracker]</a
+      ></span
+    ><span class="tmux-status__sep" aria-hidden="true">│</span><a
+      href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/LICENSE.md"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="tmux-status__link"
+      aria-label="MIT License — opens in new tab"
+      >MIT License</a
+    ><span class="tmux-status__sep" aria-hidden="true">│</span><a
+      href="https://hive.io"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="tmux-status__link"
+      >Hive</a
+    ><span class="tmux-status__sep" aria-hidden="true">│</span><a
+      href="https://bard.dev"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="tmux-status__link"
+      >BardDev</a
+    ><span class="tmux-status__sep" aria-hidden="true">│</span><a
+      href="https://gitlab.syncad.com/hive/balance_tracker/-/blob/develop/README.md"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="tmux-status__link"
+      aria-label="Documentation — opens in new tab"
+      >Docs</a
     >
-      <p class="text-sm text-muted">
-        &copy; {currentYear} Balance Tracker. Part of the Hive ecosystem.
-      </p>
-      <p class="text-sm text-muted">
-        Built with PostgreSQL &amp; PostgREST
-      </p>
-    </div>
   </div>
 </footer>
+
+<style>
+  .tmux-status {
+    background-color: var(--color-bg-surface);
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    line-height: 1;
+  }
+
+  .tmux-status__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: var(--space-2) var(--space-4);
+    min-height: 2rem;
+  }
+
+  .tmux-status__segment {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .tmux-status__sep {
+    color: var(--color-text-subtle);
+    padding-inline: var(--space-2);
+    user-select: none;
+  }
+
+  .tmux-status__link {
+    color: var(--color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-out-quad);
+  }
+
+  .tmux-status__link:hover,
+  .tmux-status__link:focus-visible {
+    color: var(--color-accent-bright);
+    text-shadow: var(--glow-intensity) var(--glow-color);
+  }
+
+  .tmux-status__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  @media (max-width: 40rem) {
+    .tmux-status__bar {
+      padding: var(--space-2) var(--space-3);
+      justify-content: center;
+    }
+  }
+</style>

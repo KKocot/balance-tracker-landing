@@ -1,0 +1,241 @@
+---
+// AnimatedBackground — canvas 2D network graph (blockchain node mesh)
+// Fixed behind all content, emerald-tinted, low opacity, performance-throttled.
+---
+
+<canvas
+  id="network-bg"
+  class="pointer-events-none fixed inset-0 -z-10"
+  aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.getElementById("network-bg") as HTMLCanvasElement;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas 2D context unavailable");
+
+  // ── Config ────────────────────────────────────────────────────────────
+  const ACCENT_R = 16;
+  const ACCENT_G = 185;
+  const ACCENT_B = 129;
+  const CONNECTION_DISTANCE = 150;
+  const BASE_DENSITY = 45; // nodes per 1920*1080 area
+  const REFERENCE_AREA = 1920 * 1080;
+  const MIN_NODES = 15;
+  const MAX_NODES = 80;
+
+  // ── Reduced motion ────────────────────────────────────────────────────
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+
+  // ── Node type ─────────────────────────────────────────────────────────
+  interface Node {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    radius: number;
+    opacity: number;
+    isHub: boolean;
+    /** Depth layer 0-2 — affects speed & visual weight */
+    layer: 0 | 1 | 2;
+  }
+
+  let nodes: Node[] = [];
+  let w = 0;
+  let h = 0;
+  let animId = 0;
+  let frameCount = 0;
+  let running = true;
+
+  // ── Helpers ───────────────────────────────────────────────────────────
+  function rand(min: number, max: number): number {
+    return Math.random() * (max - min) + min;
+  }
+
+  function calcNodeCount(): number {
+    const area = w * h;
+    const count = Math.round((area / REFERENCE_AREA) * BASE_DENSITY);
+    return Math.max(MIN_NODES, Math.min(MAX_NODES, count));
+  }
+
+  function createNode(): Node {
+    const layer: 0 | 1 | 2 =
+      Math.random() < 0.15 ? 0 : Math.random() < 0.5 ? 1 : 2;
+    const isHub = Math.random() < 0.08;
+    const speedMultiplier = ([0.12, 0.22, 0.35] as const)[layer];
+
+    return {
+      x: rand(0, w),
+      y: rand(0, h),
+      vx: rand(-0.5, 0.5) * speedMultiplier,
+      vy: rand(-0.5, 0.5) * speedMultiplier,
+      radius: isHub ? rand(2.5, 4) : ([1, 1.5, 2] as const)[layer],
+      opacity: isHub ? rand(0.35, 0.50) : ([0.18, 0.25, 0.32] as const)[layer],
+      isHub,
+      layer,
+    };
+  }
+
+  // ── Resize ────────────────────────────────────────────────────────────
+  function resize(): void {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Rebuild nodes scaled to new viewport
+    const target = calcNodeCount();
+    if (nodes.length === 0) {
+      nodes = Array.from({ length: target }, createNode);
+    } else {
+      // Add or remove to match target, keep existing positions where possible
+      while (nodes.length < target) nodes.push(createNode());
+      while (nodes.length > target) nodes.pop();
+
+      // Clamp positions inside new bounds
+      for (const n of nodes) {
+        n.x = Math.min(n.x, w);
+        n.y = Math.min(n.y, h);
+      }
+    }
+  }
+
+  // ── Update physics ────────────────────────────────────────────────────
+  function update(): void {
+    for (const n of nodes) {
+      n.x += n.vx;
+      n.y += n.vy;
+
+      if (n.x < 0 || n.x > w) {
+        n.vx *= -1;
+        n.x = Math.max(0, Math.min(w, n.x));
+      }
+      if (n.y < 0 || n.y > h) {
+        n.vy *= -1;
+        n.y = Math.max(0, Math.min(h, n.y));
+      }
+    }
+  }
+
+  // ── Draw ──────────────────────────────────────────────────────────────
+  function draw(): void {
+    ctx.clearRect(0, 0, w, h);
+
+    const connDist = CONNECTION_DISTANCE;
+    const connDistSq = connDist * connDist;
+    const len = nodes.length;
+
+    // Lines
+    for (let i = 0; i < len; i++) {
+      const a = nodes[i]!;
+      for (let j = i + 1; j < len; j++) {
+        const b = nodes[j]!;
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const distSq = dx * dx + dy * dy;
+
+        if (distSq < connDistSq) {
+          const alpha = (1 - distSq / connDistSq) * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${ACCENT_R},${ACCENT_G},${ACCENT_B},${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Nodes
+    for (const n of nodes) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${ACCENT_R},${ACCENT_G},${ACCENT_B},${n.opacity})`;
+      ctx.fill();
+
+      // Hub glow
+      if (n.isHub) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius * 3, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${ACCENT_R},${ACCENT_G},${ACCENT_B},0.05)`;
+        ctx.fill();
+      }
+    }
+  }
+
+  // ── Animation loop (~30fps via frame skipping) ────────────────────────
+  function loop(): void {
+    if (!running) return;
+    frameCount++;
+
+    // Draw every 2nd frame (~30fps on 60Hz)
+    if (frameCount % 2 === 0) {
+      update();
+      draw();
+    }
+
+    animId = requestAnimationFrame(loop);
+  }
+
+  // ── Reduced motion handler ────────────────────────────────────────────
+  function handleMotionPreference(): void {
+    if (prefersReducedMotion.matches) {
+      running = false;
+      cancelAnimationFrame(animId);
+      // Draw a single static frame
+      draw();
+    } else {
+      running = true;
+      frameCount = 0;
+      loop();
+    }
+  }
+
+  // ── Init ──────────────────────────────────────────────────────────────
+  resize();
+
+  if (prefersReducedMotion.matches) {
+    // Static single frame
+    draw();
+  } else {
+    running = true;
+    loop();
+  }
+
+  // ── Events ────────────────────────────────────────────────────────────
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  window.addEventListener(
+    "resize",
+    () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 150);
+    },
+    { passive: true },
+  );
+
+  prefersReducedMotion.addEventListener("change", handleMotionPreference);
+
+  // Cleanup on page unload (SPA navigation / Astro view transitions)
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      running = false;
+      cancelAnimationFrame(animId);
+    },
+    { once: true },
+  );
+
+  window.addEventListener(
+    "beforeunload",
+    () => {
+      running = false;
+      cancelAnimationFrame(animId);
+    },
+    { once: true },
+  );
+</script>

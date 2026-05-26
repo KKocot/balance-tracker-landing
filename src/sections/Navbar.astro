@@ -13,8 +13,11 @@ const navLinks = [
 >
   <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
     <!-- Logo -->
-    <a href="/" class="text-lg font-semibold">
-      <span class="text-accent">Balance</span> Tracker
+    <a href="/" class="flex items-center">
+      <svg class="size-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="12" fill="#0a0a0a" stroke="#10b981" stroke-width="2"/>
+        <text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="bold" fill="#10b981">BT</text>
+      </svg>
     </a>
 
     <!-- Desktop links -->
@@ -24,7 +27,8 @@ const navLinks = [
           <li>
             <a
               href={href}
-              class="text-sm text-muted transition-colors hover:text-text"
+              data-section={href.replace("#", "")}
+              class="nav-link relative text-sm text-muted transition-colors hover:text-text"
             >
               {label}
             </a>
@@ -33,13 +37,27 @@ const navLinks = [
       }
     </ul>
 
-    <!-- CTA (desktop) -->
-    <a
-      href="#api"
-      class="btn-primary hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-dark md:inline-flex"
-    >
-      API Docs &rarr;
-    </a>
+    <!-- External links (desktop) -->
+    <div class="hidden items-center gap-3 md:flex">
+      <a
+        href="https://gitlab.syncad.com/hive/balance_tracker"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted transition-colors hover:text-accent"
+        aria-label="GitLab repository"
+      >
+        <svg class="size-6" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 30.4L21.3 14.1H10.7L16 30.4Z"/><path d="M16 30.4L10.7 14.1H2.4L16 30.4Z" opacity="0.7"/><path d="M2.4 14.1L0.5 20.1C0.3 20.7 0.5 21.4 1 21.8L16 30.4L2.4 14.1Z" opacity="0.5"/><path d="M2.4 14.1H10.7L7.4 3.9C7.2 3.3 6.4 3.3 6.2 3.9L2.4 14.1Z"/><path d="M16 30.4L21.3 14.1H29.6L16 30.4Z" opacity="0.7"/><path d="M29.6 14.1L31.5 20.1C31.7 20.7 31.5 21.4 31 21.8L16 30.4L29.6 14.1Z" opacity="0.5"/><path d="M29.6 14.1H21.3L24.6 3.9C24.8 3.3 25.6 3.3 25.8 3.9L29.6 14.1Z"/></svg>
+      </a>
+      <a
+        href="https://auth.openhive.network/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted transition-colors hover:text-accent"
+        aria-label="Hive authentication"
+      >
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M9.5 9v6M14.5 9v6M9.5 12h5"/></svg>
+      </a>
+    </div>
 
     <!-- Mobile hamburger -->
     <button
@@ -73,7 +91,8 @@ const navLinks = [
           <li>
             <a
               href={href}
-              class="mobile-link block rounded-lg px-4 py-3 text-sm text-muted transition-colors hover:bg-panel hover:text-text"
+              data-section={href.replace("#", "")}
+              class="nav-link mobile-link block rounded-lg px-4 py-3 text-sm text-muted transition-colors hover:bg-panel hover:text-text"
             >
               {label}
             </a>
@@ -82,10 +101,26 @@ const navLinks = [
       }
       <li class="pt-2">
         <a
-          href="#api"
-          class="mobile-link block rounded-lg bg-accent px-4 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-accent-dark"
+          href="https://gitlab.syncad.com/hive/balance_tracker"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-link flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-muted transition-colors hover:bg-panel hover:text-accent"
+          aria-label="GitLab repository"
         >
-          API Docs &rarr;
+          <svg class="size-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 30.4L21.3 14.1H10.7L16 30.4Z"/><path d="M16 30.4L10.7 14.1H2.4L16 30.4Z" opacity="0.7"/><path d="M2.4 14.1L0.5 20.1C0.3 20.7 0.5 21.4 1 21.8L16 30.4L2.4 14.1Z" opacity="0.5"/><path d="M2.4 14.1H10.7L7.4 3.9C7.2 3.3 6.4 3.3 6.2 3.9L2.4 14.1Z"/><path d="M16 30.4L21.3 14.1H29.6L16 30.4Z" opacity="0.7"/><path d="M29.6 14.1L31.5 20.1C31.7 20.7 31.5 21.4 31 21.8L16 30.4L29.6 14.1Z" opacity="0.5"/><path d="M29.6 14.1H21.3L24.6 3.9C24.8 3.3 25.6 3.3 25.8 3.9L29.6 14.1Z"/></svg>
+          GitLab
+        </a>
+      </li>
+      <li>
+        <a
+          href="https://auth.openhive.network/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-link flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-muted transition-colors hover:bg-panel hover:text-accent"
+          aria-label="Hive authentication"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M9.5 9v6M14.5 9v6M9.5 12h5"/></svg>
+          Hive
         </a>
       </li>
     </ul>
@@ -94,6 +129,34 @@ const navLinks = [
 
 <!-- Spacer so content doesn't hide behind the fixed nav -->
 <div class="h-16"></div>
+
+<style>
+  .nav-active {
+    color: var(--color-text) !important;
+  }
+
+  .nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-accent);
+    border-radius: 1px;
+  }
+
+  /* Mobile: highlight background instead of underline */
+  @media (max-width: 767px) {
+    .nav-active::after {
+      display: none;
+    }
+
+    .nav-active {
+      background: var(--color-panel);
+    }
+  }
+</style>
 
 <script>
   const toggle = document.getElementById("menu-toggle");
@@ -127,4 +190,59 @@ const navLinks = [
       });
     });
   }
+
+  // Active section indicator via IntersectionObserver
+  const sectionIds = ["hero", "features", "api", "use-cases", "architecture"];
+  const navLinksEls = document.querySelectorAll<HTMLAnchorElement>(".nav-link[data-section]");
+
+  function setActiveSection(sectionId: string) {
+    navLinksEls.forEach((link) => {
+      if (link.dataset.section === sectionId) {
+        link.classList.add("nav-active");
+      } else {
+        link.classList.remove("nav-active");
+      }
+    });
+  }
+
+  function clearActiveSection() {
+    navLinksEls.forEach((link) => link.classList.remove("nav-active"));
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // Find the entry that is intersecting and closest to center
+      const intersecting = entries.filter((e) => e.isIntersecting);
+      if (intersecting.length > 0) {
+        // Pick the one with highest intersection ratio
+        const best = intersecting.reduce((a, b) =>
+          a.intersectionRatio > b.intersectionRatio ? a : b
+        );
+        if (best.target.id === "hero") {
+          clearActiveSection();
+        } else {
+          setActiveSection(best.target.id);
+        }
+      } else {
+        // No observed section in viewport center — clear highlights
+        // (covers edge cases like scrolling between sections)
+        const anyVisible = sectionIds.some((id) => {
+          const el = document.getElementById(id);
+          if (!el) return false;
+          const rect = el.getBoundingClientRect();
+          return rect.bottom > 0 && rect.top < window.innerHeight;
+        });
+        if (!anyVisible) clearActiveSection();
+      }
+    },
+    {
+      rootMargin: "-50% 0px -50% 0px",
+      threshold: 0,
+    }
+  );
+
+  sectionIds.forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
 </script>
