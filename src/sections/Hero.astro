@@ -1,8 +1,11 @@
 ---
-// Hero section — headline, subheadline, CTA buttons, emerald glow
+// Hero section — headline, subheadline, emerald glow, subtle grid pattern
 ---
 
-<section id="hero" class="relative flex min-h-[80vh] items-center overflow-hidden">
+<section id="hero" class="relative isolate flex min-h-svh items-center overflow-hidden">
+  <!-- Subtle grid pattern background -->
+  <div class="hero-grid pointer-events-none absolute inset-0 -z-20" aria-hidden="true"></div>
+
   <!-- Primary emerald glow — centered -->
   <div
     class="glow-pulse pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[700px] w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[100px]"
@@ -31,23 +34,36 @@
         change, delegation, transfer, and reward with a blazing-fast REST API.
       </p>
 
-      <!-- CTA buttons -->
-      <div class="fade-in-up mt-10 flex flex-col gap-4 sm:flex-row">
-        <a
-          href="#api"
-          class="btn-primary inline-flex items-center justify-center rounded-xl bg-accent px-8 py-3.5 font-medium text-white hover:bg-accent-dark"
+      <!-- Scroll down indicator -->
+      <a
+        href="#features"
+        class="fade-in-up mt-12 inline-flex animate-bounce"
+        aria-label="Scroll to features"
+      >
+        <svg
+          class="h-8 w-8 text-muted transition-colors duration-200 hover:text-accent"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          Explore Endpoints
-        </a>
-        <a
-          href="https://gitlab.syncad.com/hive/balance_tracker"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary inline-flex items-center justify-center rounded-xl border border-border px-8 py-3.5 font-medium text-text hover:border-accent/50"
-        >
-          View on GitLab
-        </a>
-      </div>
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
     </div>
   </div>
 </section>
+
+<style>
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+</style>
